@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>sFMA — Spatial Metabolomics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css" />
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="index.html" style="display:block;text-decoration:none;color:inherit">
+      <span class="brand-mark">sFMA</span>
+      <span class="brand-sub">Spatial Fly Metabolic Atlas</span>
+    </a>
+    <nav class="toplinks">
+      <a href="index.html">Overview</a>
+      <a href="analysis.html" class="active">Spatial Metabolomics</a>
+      <a href="labeling.html">Spatial Labeling</a>
+      <a href="flux.html">Spatial Flux</a>
+      <a href="explorer.html">Single-Fly Explorer</a>
+      <a href="nutrient.html">Nutrient Contribution</a>
+      <a href="resources.html">Resources</a>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <aside class="controls">
+      <div class="control-group">
+        <label for="view-select">View</label>
+        <select id="view-select">
+          <option value="tissue_annotation">Tissue Annotation</option>
+          <option value="proportion">Proportion</option>
+          <option value="dotplot_all">Dotplot (All metabolites)</option>
+          <option value="dotplot_markers">Dotplot (Selected)</option>
+          <option value="single_metabolite">Single Metabolite</option>
+          <option value="ranking">Ranking</option>
+          <option value="moran">Moran's I</option>
+          <option value="correlation">Correlation</option>
+          <option value="nhood">Neighborhood Enrichment</option>
+        </select>
+      </div>
+
+      <!-- Per-view extra controls, shown only for the relevant view -->
+      <div class="control-group" id="ranking-controls" style="display:none">
+              <label for="tissue-select">Tissue (for ranking)</label>
+              <select id="tissue-select"></select>
+            </div>
+
+            <div class="control-group" id="single-metabolite-controls" style="display:none">
+        <label for="sm-metabolite-select">Metabolite</label>
+        <select id="sm-metabolite-select"></select>
+        <label style="margin-top:12px">View</label>
+        <label class="radio-row"><input type="radio" name="sm-mode" value="umap" checked> UMAP</label>
+        <label class="radio-row"><input type="radio" name="sm-mode" value="spatial"> Spatial</label>
+        <label class="radio-row"><input type="radio" name="sm-mode" value="boxplot"> Boxplot</label>
+        <label class="radio-row" style="margin-top:10px"><input type="checkbox" id="sm-sort-toggle"> Sort by mean (boxplot)</label>
+      </div>
+
+      <p class="note" id="view-note">
+        These results are computed once across the whole atlas (all flies
+        pooled) — they don't change based on any single fly.
+      </p>
+    </aside>
+
+    <section class="stage-analysis">
+      <div id="view-container"></div>
+    </section>
+  </main>
+
+  <script src="assets/js/analysis.js"></script>
+</body>
+</html>

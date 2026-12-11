@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>sFMA — Overview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="index.html" style="display:block;text-decoration:none;color:inherit">
+      <span class="brand-mark">sFMA</span>
+      <span class="brand-sub">Spatial Fly Metabolic Atlas</span>
+    </a>
+    <nav class="toplinks">
+      <a href="index.html" class="active">Overview</a>
+      <a href="analysis.html">Spatial Metabolomics</a>
+      <a href="labeling.html">Spatial Labeling</a>
+      <a href="flux.html">Spatial Flux</a>
+      <a href="explorer.html">Single-Fly Explorer</a>
+      <a href="nutrient.html">Nutrient Contribution</a>
+      <a href="resources.html">Resources</a>
+    </nav>
+  </header>
+
+  <main class="overview-page">
+    <h1 class="hero">Spatial Fly Metabolic Atlas</h1>
+
+    <div class="about">
+      <h2 style="margin-top:0">About</h2>
+      <p>Fly-Iso-Imaging combines whole-animal MALDI mass-spectrometry imaging, stable-isotope tracing and flux modeling to map nutrient use and metabolic activity across the tissues of the adult fruit fly, preserving spatial context.</p>
+      <button type="button" class="more-link" id="ov-more-btn" aria-expanded="false">more &raquo;</button>
+      <div id="ov-more" style="display:none">
+      <details class="qa"><summary>Why a spatial metabolic atlas?</summary><div class="qa-body"><p>Metabolism is highly compartmentalized, and keeping the whole animal in homeostasis requires coordination among tissues that use nutrients differently. Conventional metabolomics and isotope tracing homogenize the sample, so spatial information is lost, and dissected regions such as the thorax or abdomen mix several tissues. Transcriptomic resources such as the Fly Cell Atlas report metabolic gene expression, but not metabolite levels or reaction rates.</p><p>The adult fly is small enough that its major metabolic tissues, including muscle, fat body, gut and the central nervous system, fit within a single section. This makes it possible to measure metabolites and nutrient use across the whole animal while preserving anatomical context.</p></div></details>
+      <details class="qa"><summary>What are the benefits?</summary><div class="qa-body"><p>The atlas adds a direct, spatially resolved layer of metabolic information to existing fly resources such as gene expression atlases and bulk tissue metabolomics: where metabolites are located, which nutrients fuel which tissues, and relative metabolic fluxes. It can reveal features that dissected tissues cannot, such as tissue-specific nutrient preferences and differences between regions of the same tissue type.</p><p>Combined with the genetic tools available in flies, it can help generate hypotheses about inter-organ communication and systemic metabolism. The approach can be extended to other small animals and disease models.</p></div></details>
+      <details class="qa"><summary>What does the atlas contain?</summary><div class="qa-body"><p>Oregon-R female flies were fed one of 10 <sup>13</sup>C-labeled or 4 <sup>15</sup>N-labeled nutrients (sugars, amino acids and a fatty acid), sectioned, and imaged by MALDI mass spectrometry.</p><div class="stat-row">
+      <div class="stat"><strong>68</strong><span>flies</span></div>
+      <div class="stat"><strong>81</strong><span>metabolites</span></div>
+      <div class="stat"><strong>8</strong><span>major tissues</span></div>
+      <div class="stat"><strong>17</strong><span>incl. subclusters</span></div>
+      <div class="stat"><strong>187,709</strong><span>spatial pixels</span></div>
+    </div></div></details>
+      </div>
+    </div>
+
+    <p><em>This site is under construction. Additional data and views will be added.</em></p>
+
+    <h2>Explore the atlas</h2>
+    <ul class="tab-list">
+      <li><a href="analysis.html">Spatial Metabolomics</a> &ndash; Enriched metabolites of each annotated tissue, and the distribution of individual metabolites across all flies.</li>
+      <li><a href="labeling.html">Spatial Labeling</a> &ndash; Labeling of metabolites mapped onto spatial coordinates, and tissue-level comparisons of downstream metabolite labeling in flies fed with <sup>13</sup>C- and <sup>15</sup>N-labeled nutrients.</li>
+      <li><a href="flux.html">Spatial Flux</a> &ndash; Metabolic fluxes inferred pixel by pixel from glucose tracing: flux maps, comparisons between tissues, and model fit.</li>
+      <li><a href="explorer.html">Single-Fly Explorer</a> &ndash; Relative metabolite abundances and distributions of individual flies.</li>
+      <li><a href="nutrient.html">Nutrient Contribution</a> &ndash; Nutrient contribution to TCA cycle metabolites and glutamate, with estimated direct fractional contribution and interconversion of nutrients in hemolymph.</li>
+      <li><a href="resources.html">Resources</a> &ndash; Related databases and tools.</li>
+    </ul>
+
+    <a class="cta" href="analysis.html">Open Spatial Metabolomics &rarr;</a>
+
+    <h2>How to cite</h2>
+    <p class="cite">Moon, S.J., Huang, K., Blum, J.L.E., New, C., Park, Y., Chen, Y., Nishida, H., Pister, V., Nahid, M.A., Hu, Y., Tennessen, J., Fraenkel, E., Asara, J.M., Davidson, S.M., and Perrimon, N. (2026). Spatial isotope tracing maps compartmentalized nutrient use across the adult fruit fly. <em>bioRxiv</em>. <a href="https://doi.org/10.64898/2026.10.06.757091" target="_blank" rel="noopener">https://doi.org/10.64898/2026.10.06.757091</a></p>
+
+    <h2>Contact</h2>
+    <p class="cite">For questions, bug reports and feedback, please contact <a href="mailto:sunjin_moon@hms.harvard.edu">sunjin_moon@hms.harvard.edu</a></p>
+    <script>
+    (function () {
+      var btn = document.getElementById("ov-more-btn"), box = document.getElementById("ov-more");
+      btn.addEventListener("click", function () {
+        var open = box.style.display !== "none";
+        box.style.display = open ? "none" : "block";
+        btn.innerHTML = open ? "more &raquo;" : "&laquo; less";
+        btn.setAttribute("aria-expanded", open ? "false" : "true");
+      });
+    })();
+    </script>
+  </main>
+
+</body>
+</html>

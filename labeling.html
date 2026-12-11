@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>sFMA — Spatial Labeling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css" />
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="index.html" style="display:block;text-decoration:none;color:inherit">
+      <span class="brand-mark">sFMA</span>
+      <span class="brand-sub">Spatial Fly Metabolic Atlas</span>
+    </a>
+    <nav class="toplinks">
+      <a href="index.html">Overview</a>
+      <a href="analysis.html">Spatial Metabolomics</a>
+      <a href="labeling.html" class="active">Spatial Labeling</a>
+      <a href="flux.html">Spatial Flux</a>
+      <a href="explorer.html">Single-Fly Explorer</a>
+      <a href="nutrient.html">Nutrient Contribution</a>
+      <a href="resources.html">Resources</a>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <aside class="controls">
+      <div class="control-group">
+        <label for="lb-tracer-select">Tracer</label>
+        <select id="lb-tracer-select"></select>
+      </div>
+
+      <div class="control-group">
+        <label for="lb-view-select">View</label>
+        <select id="lb-view-select">
+          <option value="spatial">Spatial labeling</option>
+          <option value="tissue_map">Tissue map</option>
+          <option value="bar">Bar plot</option>
+          <option value="heatmap">Heatmap</option>
+        </select>
+      </div>
+
+      <!-- Spatial controls -->
+      <div class="control-group" id="lb-spatial-controls">
+        <label for="lb-var-select">Metabolite / isotopologue</label>
+        <select id="lb-var-select"></select>
+
+        <label style="margin-top:12px">Display</label>
+        <label class="radio-row"><input type="radio" name="lb-spatial-mode" value="single" checked> One fly</label>
+        <label class="radio-row"><input type="radio" name="lb-spatial-mode" value="all"> All flies</label>
+
+        <div id="lb-fly-wrap" style="margin-top:12px">
+          <label for="lb-fly-select">Fly</label>
+          <select id="lb-fly-select"></select>
+        </div>
+
+        <label for="lb-cap-select" style="margin-top:12px">Color cap (percentile)</label>
+        <select id="lb-cap-select">
+          <option value="85">85th</option>
+          <option value="90">90th</option>
+          <option value="95">95th</option>
+          <option value="99" selected>99th</option>
+          <option value="100">100th (max)</option>
+        </select>
+
+        <label class="radio-row" style="margin-top:12px"><input type="checkbox" id="lb-scalebar-toggle"> Scale bar <span style="text-transform:none">(500 µm)</span></label>
+      </div>
+
+      <!-- Panels per row (All flies / Tissue map) -->
+      <div class="control-group" id="lb-cols-wrap" style="display:none">
+        <label for="lb-cols-select">Panels per row</label>
+        <select id="lb-cols-select">
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3" selected>3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+        </select>
+      </div>
+
+      <!-- Bar / table controls -->
+      <div class="control-group" id="lb-feature-controls" style="display:none">
+        <label for="lb-met-select">Metabolite</label>
+        <select id="lb-met-select"></select>
+        <label for="lb-iso-select" style="margin-top:12px">Isotopologue</label>
+        <select id="lb-iso-select"></select>
+        <label class="radio-row" id="lb-sort-wrap" style="margin-top:12px"><input type="checkbox" id="lb-sort-toggle"> Sort by mean</label>
+        <label class="radio-row" id="lb-n3-wrap" style="margin-top:8px"><input type="checkbox" id="lb-n3-toggle"> Only tissues with <span style="text-transform:none">≥ 3 flies</span></label>
+        <label class="radio-row" id="lb-excl-wrap" style="margin-top:8px"><input type="checkbox" id="lb-excl-toggle" checked> Exclude <span style="text-transform:none">Unannotated and Hemolymph_crop</span></label>
+      </div>
+
+      <!-- Heatmap controls -->
+      <div class="control-group" id="lb-heatmap-controls" style="display:none">
+        <label for="lb-heatmap-select">Heatmap rows</label>
+        <select id="lb-heatmap-select"></select>
+      </div>
+
+      <div class="meta-panel">
+        <p class="meta-line"><span>flies</span><strong id="lb-meta-flies">—</strong></p>
+        <p class="meta-line"><span>pixels</span><strong id="lb-meta-pixels">—</strong></p>
+        <p class="meta-line"><span>statistics</span><strong id="lb-meta-stats">—</strong></p>
+      </div>
+
+      <p class="note" id="lb-note"></p>
+    </aside>
+
+    <section class="stage-analysis">
+      <div id="lb-container"></div>
+    </section>
+  </main>
+
+  <script src="assets/js/labeling.js"></script>
+</body>
+</html>

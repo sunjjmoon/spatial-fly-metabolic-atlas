@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>sFMA — Single-Fly Explorer</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="index.html" style="display:block;text-decoration:none;color:inherit">
+      <span class="brand-mark">sFMA</span>
+      <span class="brand-sub">Spatial Fly Metabolic Atlas</span>
+    </a>
+
+    <nav class="toplinks">
+      <a href="index.html">Overview</a>
+      <a href="analysis.html">Spatial Metabolomics</a>
+      <a href="labeling.html">Spatial Labeling</a>
+      <a href="flux.html">Spatial Flux</a>
+      <a href="explorer.html" class="active">Single-Fly Explorer</a>
+      <a href="nutrient.html">Nutrient Contribution</a>
+      <a href="resources.html">Resources</a>
+    </nav>
+    
+  </header>
+
+  <main class="layout">
+    <aside class="controls">
+      <div class="control-group">
+        <label for="fly-select">Fly</label>
+        <select id="fly-select"></select>
+      </div>
+
+      <div class="control-group">
+        <label for="metabolite-select">Metabolite</label>
+        <select id="metabolite-select"></select>
+      </div>
+
+      <div class="control-group">
+        <label class="radio-row"><input type="checkbox" id="tissue-map-toggle"> Tissue map</label>
+        <label class="radio-row"><input type="checkbox" id="violin-toggle"> Violin plot</label>
+        <label class="radio-row" style="margin-left:18px"><input type="checkbox" id="violin-sort-toggle"> Sort by median (violin)</label>
+        <label class="radio-row"><input type="checkbox" id="scale-bar-toggle"> Scale bar (500 µm)</label>
+      </div>
+
+      <div class="meta-panel" id="meta-panel">
+        <p class="meta-line"><span>pixels</span><strong id="meta-pixels">—</strong></p>
+        <p class="meta-line"><span>tracer</span><strong id="meta-tracer">—</strong></p>
+      </div>
+
+      <p class="note">Values shown as normalized intensity (tic_norm), capped at the 98th percentile per map, matching the analysis notebook.</p>
+    </aside>
+
+    <section class="stage-stack">
+      <div class="chart-row">
+        <div id="map" class="chart"></div>
+      </div>
+      <div class="chart-row" id="tissue-row" style="display:none">
+        <div id="tissue-map" class="chart"></div>
+      </div>
+      <div class="chart-row" id="violin-row" style="display:none">
+        <div id="violin-map" class="chart"></div>
+      </div>
+    </section>
+
+  </main>
+
+
+
+  <script src="assets/js/explore.js"></script>
+</body>
+</html>

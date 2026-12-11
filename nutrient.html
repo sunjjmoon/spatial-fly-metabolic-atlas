@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>sFMA — Nutrient Contribution</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css" />
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="index.html" style="display:block;text-decoration:none;color:inherit">
+      <span class="brand-mark">sFMA</span>
+      <span class="brand-sub">Spatial Fly Metabolic Atlas</span>
+    </a>
+    <nav class="toplinks">
+      <a href="index.html">Overview</a>
+      <a href="analysis.html">Spatial Metabolomics</a>
+      <a href="labeling.html">Spatial Labeling</a>
+      <a href="flux.html">Spatial Flux</a>
+      <a href="explorer.html">Single-Fly Explorer</a>
+      <a href="nutrient.html" class="active">Nutrient Contribution</a>
+      <a href="resources.html">Resources</a>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <aside class="controls">
+      <div class="control-group">
+        <label for="nc-view-select">View</label>
+        <select id="nc-view-select">
+          <optgroup label="Labeling (wFL)">
+            <option value="dot">Nutrients × tissues (dot plot)</option>
+            <option value="bar">Bar plot</option>
+          </optgroup>
+          <optgroup label="Direct contribution analysis">
+            <option value="dca">Contribution to tissue metabolites</option>
+            <option value="network">Circulating nutrient network</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <!-- Bar plot: tracer first -->
+      <div class="control-group" id="nc-bar-controls" style="display:none">
+        <label for="nc-tracer-select">Tracer</label>
+        <select id="nc-tracer-select"></select>
+      </div>
+
+      <!-- Tracer vs tracer: both tracers first -->
+      <div class="control-group" id="nc-scatter-controls" style="display:none">
+        <label for="nc-x-select">Tracer 1 (x-axis)</label>
+        <select id="nc-x-select"></select>
+        <label for="nc-y-select" style="margin-top:12px">Tracer 2 (y-axis)</label>
+        <select id="nc-y-select"></select>
+      </div>
+
+      <div class="control-group" id="nc-met-group">
+        <label for="nc-met-select">Metabolite</label>
+        <select id="nc-met-select"></select>
+      </div>
+
+      <!-- Direct contribution: tissue metabolite -->
+      <div class="control-group" id="nc-dca-controls" style="display:none">
+        <label for="nc-dca-met">Target metabolite</label>
+        <select id="nc-dca-met"></select>
+        <label class="radio-row" style="margin-top:14px"><input type="checkbox" id="nc-dca-err" checked> Show error bars (SD)</label>
+      </div>
+
+      <!-- Direct contribution: network -->
+      <div class="control-group" id="nc-net-controls" style="display:none">
+        <label for="nc-net-thr">Show contributions ≥</label>
+        <input type="number" id="nc-net-thr" value="0.02" min="0.02" max="0.9" step="0.01" style="width:100%;padding:9px 10px;background:#fffdf9;border:1px solid var(--panel-border);border-radius:3px;font-size:14px">
+      </div>
+
+      <!-- Dot plot -->
+      <div class="control-group" id="nc-dot-controls">
+        <label for="nc-color-mode">Color scale</label>
+        <select id="nc-color-mode">
+          <option value="relative">Relative to tracer median</option>
+          <option value="absolute">wFL (weighted fractional labeling)</option>
+        </select>
+        <label for="nc-clip" style="margin-top:12px" id="nc-clip-label">Color range ± (relative)</label>
+        <input type="number" id="nc-clip" value="0.6" min="0.05" step="0.05" style="width:100%;padding:9px 10px;background:#fffdf9;border:1px solid var(--panel-border);border-radius:3px;font-size:14px">
+        <label class="radio-row" style="margin-top:14px"><input type="checkbox" id="nc-stars-toggle" checked> Show ANOVA stars</label>
+      </div>
+
+      <!-- Bar plot options -->
+      <div class="control-group" id="nc-bar-options" style="display:none">
+        <label class="radio-row"><input type="checkbox" id="nc-sort-toggle"> Sort by mean</label>
+      </div>
+
+      <!-- Bar / scatter -->
+      <div class="control-group" id="nc-n3-controls" style="display:none">
+        <label class="radio-row"><input type="checkbox" id="nc-n3-toggle"> Only tissues with <span style="text-transform:none">≥ 3 flies</span></label>
+      </div>
+
+      <div class="meta-panel" id="nc-meta-panel">
+        <p class="meta-line"><span>tracers</span><strong id="nc-meta-tracers">—</strong></p>
+        <p class="meta-line"><span>tissues</span><strong id="nc-meta-tissues">—</strong></p>
+        <p class="meta-line"><span>QC</span><strong id="nc-meta-qc">—</strong></p>
+      </div>
+
+      <p class="note" id="nc-note"></p>
+    </aside>
+
+    <section class="stage-analysis">
+      <div id="nc-container"></div>
+    </section>
+  </main>
+
+  <script src="assets/js/nutrient.js"></script>
+</body>
+</html>

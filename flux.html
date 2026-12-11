@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>sFMA — Spatial Flux</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css" />
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>.fx-sub{font-size:12px;color:var(--ink-dim);margin:0 0 10px;max-width:900px}</style>
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="index.html" style="display:block;text-decoration:none;color:inherit">
+      <span class="brand-mark">sFMA</span>
+      <span class="brand-sub">Spatial Fly Metabolic Atlas</span>
+    </a>
+    <nav class="toplinks">
+      <a href="index.html">Overview</a>
+      <a href="analysis.html">Spatial Metabolomics</a>
+      <a href="labeling.html">Spatial Labeling</a>
+      <a href="flux.html" class="active">Spatial Flux</a>
+      <a href="explorer.html">Single-Fly Explorer</a>
+      <a href="nutrient.html">Nutrient Contribution</a>
+      <a href="resources.html">Resources</a>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <aside class="controls">
+      <div class="control-group">
+        <label for="fx-view-select">View</label>
+        <select id="fx-view-select">
+          <option value="flux">Flux map</option>
+          <option value="compare">Flux map comparison</option>
+          <option value="spatial">Spatial flux map</option>
+          <option value="heatmap">Tissue × reaction heatmap (% difference)</option>
+          <option value="corr">Tissue correlation</option>
+          <option value="mid">Model fit: MID comparison</option>
+          <option value="ssr">Model fit: SSR map</option>
+          <option value="err">Model fit: SSR and residual distributions</option>
+        </select>
+      </div>
+
+      <!-- Flux map -->
+      <div class="control-group" id="fx-flux-controls">
+        <label for="fx-tissue">Tissue</label>
+        <select id="fx-tissue"></select>
+      </div>
+
+      <!-- Comparison -->
+      <div class="control-group" id="fx-compare-controls" style="display:none">
+        <label for="fx-ref">Tissue (reference)</label>
+        <select id="fx-ref"></select>
+        <label for="fx-test" style="margin-top:12px">Tissue</label>
+        <select id="fx-test"></select>
+        <label for="fx-range" style="margin-top:12px">Color range ± (log<sub>2</sub> fold change)</label>
+        <input type="number" id="fx-range" value="0.5" min="0.05" step="0.05" style="width:100%;padding:9px 10px;background:#fffdf9;border:1px solid var(--panel-border);border-radius:3px;font-size:14px">
+      </div>
+
+      <!-- Spatial reaction map -->
+      <div class="control-group" id="fx-spatial-controls" style="display:none">
+        <label for="fx-rxn">Reaction</label>
+        <select id="fx-rxn"></select>
+        <label for="fx-mode" style="margin-top:12px">Display</label>
+        <select id="fx-mode">
+          <option value="mag">Flux magnitude</option>
+          <option value="z">Relative flux (z-score)</option>
+        </select>
+      </div>
+
+      <!-- Color limit (spatial and SSR map) -->
+      <div class="control-group" id="fx-pct-controls" style="display:none">
+        <label for="fx-pct">Color limit (percentile)</label>
+        <select id="fx-pct">
+          <option value="85">85th</option>
+          <option value="90" selected>90th</option>
+          <option value="95">95th</option>
+          <option value="99">99th</option>
+        </select>
+      </div>
+
+      <!-- Scale bar (spatial and SSR map) -->
+      <div class="control-group" id="fx-scale-controls" style="display:none">
+        <label class="radio-row" style="text-transform:none;letter-spacing:0;font-size:13px"><input type="checkbox" id="fx-scale-toggle"> Scale bar (500 µm)</label>
+      </div>
+
+      <!-- Correlation -->
+      <div class="control-group" id="fx-corr-controls" style="display:none">
+        <label for="fx-corr-tissue">List correlations for</label>
+        <select id="fx-corr-tissue"></select>
+      </div>
+
+      <!-- Model fit -->
+      <div class="control-group" id="fx-mid-controls" style="display:none">
+        <label for="fx-met">Metabolite</label>
+        <select id="fx-met"></select>
+      </div>
+      <div class="control-group" id="fx-group-controls" style="display:none">
+        <label for="fx-group">Flies</label>
+        <select id="fx-group"></select>
+      </div>
+
+      <div class="meta-panel">
+        <p class="meta-line"><span>flies</span><strong id="fx-meta-flies">—</strong></p>
+        <p class="meta-line"><span>pixels</span><strong id="fx-meta-pixels">—</strong></p>
+        <p class="meta-line"><span>tissues</span><strong id="fx-meta-tissues">—</strong></p>
+        <p class="meta-line"><span>layer</span><strong>flux relative to glucose input</strong></p>
+      </div>
+
+      <p class="note" id="fx-note"></p>
+    </aside>
+
+    <section class="stage-analysis">
+      <div id="fx-container"></div>
+    </section>
+  </main>
+
+  <script src="assets/js/flux.js"></script>
+</body>
+</html>
